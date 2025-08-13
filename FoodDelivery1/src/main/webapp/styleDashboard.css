@@ -1,0 +1,238 @@
+/* --- Global Dashboard Styles --- */
+:root {
+    --bg-main: #f4f7fc;
+    --bg-card: #ffffff;
+    --text-primary: #2c3e50;
+    --text-secondary: #8a99a8;
+    --border-color: #e8eaed;
+    --accent-primary: #3498db;
+    --accent-primary-hover: #2980b9;
+    --shadow-color: rgba(44, 62, 80, 0.08);
+    --danger-color: #e74c3c;
+    --danger-color-hover: #c0392b;
+    --success-bg: #d4edda;
+    --success-border: #c3e6cb;
+    --success-text: #155724;
+    --error-bg: #f8d7da;
+    --error-border: #f5c6cb;
+    --error-text: #721c24;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: var(--bg-main);
+    margin: 0;
+    color: var(--text-primary);
+}
+
+/* --- Header --- */
+.dashboard-header {
+    background-color: var(--bg-card);
+    padding: 0.8rem 2rem;
+    border-bottom: 1px solid var(--border-color);
+    box-shadow: 0 2px 4px var(--shadow-color);
+}
+
+.header-content {
+    max-width: 1400px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.header-content .logo {
+    font-size: 2rem;
+    font-weight: 700;
+    background: linear-gradient(90deg, rgba(42, 123, 155, 1) 0%, rgba(87, 199, 133, 1) 50%, rgba(237, 221, 83, 1) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    display: inline-block;
+}
+
+.header-nav {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.nav-item {
+    font-weight: 500;
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+}
+
+.logout-link {
+    color: var(--accent-primary);
+    text-decoration: none;
+    font-weight: 600;
+}
+
+/* --- Main Content Area --- */
+.main-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 3rem 2rem;
+}
+
+.content-header {
+    margin-bottom: 3rem;
+    text-align: center;
+}
+
+.content-header h1 {
+    font-size: 2.8rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+}
+
+.content-header p {
+    color: var(--text-secondary);
+    font-size: 1.1rem;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+/* --- Dashboard Cards --- */
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2rem;
+}
+
+.dashboard-card {
+    background-color: var(--bg-card);
+    border-radius: 16px;
+    padding: 2rem;
+    box-shadow: 0 4px 12px var(--shadow-color);
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    text-align: center;
+    border: 1px solid var(--border-color);
+}
+
+.dashboard-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 10px 20px var(--shadow-color);
+}
+
+.card-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 0 auto 1rem auto;
+}
+.card-icon.bg-blue { background-color: #eaf2fa; color: #3498db; }
+.card-icon.bg-green { background-color: #eafaf1; color: #2ecc71; }
+.card-icon.bg-yellow { background-color: #fef9e7; color: #f1c40f; }
+
+.card-icon svg { 
+    width: 20px; 
+    height: 20px; 
+}
+
+.dashboard-card h3 { 
+    font-size: 1.3rem; 
+    font-weight: 600; 
+}
+.dashboard-card p { 
+    color: var(--text-secondary); 
+    flex-grow: 1; 
+    margin-bottom: 1.5rem; 
+    line-height: 1.6; 
+}
+
+.btn-primary {
+    display: inline-block;
+    background-color: var(--accent-primary);
+    color: var(--bg-card);
+    padding: 0.8rem 1.8rem;
+    font-size: 0.9rem;
+    font-weight: 600;
+    border-radius: 8px;
+    text-decoration: none;
+    transition: background-color 0.2s ease;
+    border: none;
+    cursor: pointer;
+}
+.btn-primary:hover { background-color: var(--accent-primary-hover); }
+
+/* --- Management Page Styles --- */
+.management-container, .profile-container {
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.form-card, .items-list-card, .profile-card {
+    background-color: var(--bg-card);
+    padding: 2rem;
+    border-radius: 16px;
+    margin-bottom: 2rem;
+    box-shadow: 0 4px 12px var(--shadow-color);
+}
+
+.form-card h2, .items-list-card h2, .profile-card h2 {
+    font-size: 1.5rem;
+    margin-top: 0;
+    margin-bottom: 1.5rem;
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 1rem;
+}
+
+.form-row { display: flex; gap: 1.5rem; }
+.form-row .input-group { flex: 1; }
+.input-group { margin-bottom: 1.5rem; }
+.input-group label { display: block; font-weight: 500; margin-bottom: 0.5rem; }
+.input-group input, .input-group textarea, .status-form select {
+    width: 100%;
+    padding: 0.75rem;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    font-size: 1rem;
+    font-family: 'Poppins', sans-serif;
+}
+.checkbox-group { display: flex; align-items: center; gap: 0.5rem; margin-bottom: 1.5rem; }
+
+.btn-delete {
+    background-color: var(--danger-color);
+    color: white;
+    border: none;
+    padding: 0.4rem 0.8rem;
+    font-size: 0.8rem;
+    font-weight: 500;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+.btn-delete:hover { background-color: var(--danger-color-hover); }
+
+/* Table Styles */
+table { width: 100%; border-collapse: collapse; }
+th, td { text-align: left; padding: 1rem; border-bottom: 1px solid var(--border-color); }
+th { color: var(--text-secondary); font-weight: 500; font-size: 0.9rem; }
+td { vertical-align: middle; }
+
+/* Status Badge Styles */
+.status-badge { padding: 0.25rem 0.6rem; border-radius: 20px; font-size: 0.8rem; font-weight: 700; color: white; }
+.status-badge.status-pending { background-color: #f1c40f; color: #333; }
+.status-badge.status-preparing { background-color: #3498db; }
+.status-badge.status-dispatched { background-color: #9b59b6; }
+.status-badge.status-delivered { background-color: #2ecc71; }
+.status-badge.status-cancelled { background-color: #e74c3c; }
+
+.status-form { display: flex; align-items: center; gap: 0.5rem; }
+.status-form .btn-primary { padding: 0.5rem 1rem; font-size: 0.9rem; }
+
+.success-message, .error-message {
+    padding: 1rem;
+    border-radius: 8px;
+    margin-bottom: 1.5rem;
+    font-weight: 500;
+}
+.success-message { color: var(--success-text); background-color: var(--success-bg); border: 1px solid var(--success-border); }
+.error-message { color: var(--error-text); background-color: var(--error-bg); border: 1px solid var(--error-border); }
